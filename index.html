@@ -384,6 +384,130 @@
   .footer a { color: var(--ink-dim); text-decoration: none; }
   .footer a:hover { color: var(--accent); }
 
+  /* ================= 전자책 미리보기 ================= */
+  .ebook-inner {
+    padding: 0 var(--pad-x);
+    display: flex; gap: 56px; align-items: flex-start;
+  }
+  .ebook-cover-wrap {
+    flex: 0 0 220px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 310px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 4px 6px 18px rgba(0,0,0,0.10);
+  }
+  .ebook-cover {
+    width: 100%; height: 100%;
+    background: var(--accent);
+    padding: 32px 24px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #fff; min-height: 310px;
+  }
+  .ebook-cover-badge {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.55); margin-bottom: 24px;
+  }
+  .ebook-cover-title {
+    font-family: var(--serif); font-size: 19px; font-weight: 700;
+    line-height: 1.45; word-break: keep-all; flex: 1;
+  }
+  .ebook-cover-sub {
+    font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 20px;
+    line-height: 1.6;
+  }
+  .ebook-cover-author {
+    font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5);
+    margin-top: 16px; letter-spacing: 0.06em;
+  }
+  .ebook-info { flex: 1; }
+  .ebook-tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.18em; color: var(--highlight);
+    border: 1px solid var(--highlight); padding: 3px 10px; border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .ebook-title {
+    font-family: var(--serif); font-size: 26px; font-weight: 700;
+    color: var(--ink); line-height: 1.4; word-break: keep-all; margin-bottom: 16px;
+  }
+  .ebook-desc {
+    font-size: 15px; color: var(--ink-mid); line-height: 1.75;
+    word-break: keep-all; margin-bottom: 28px; max-width: 560px;
+  }
+  .ebook-toc {
+    background: var(--bg-alt); border-radius: 4px; padding: 18px 20px;
+    margin-bottom: 28px; max-width: 560px;
+  }
+  .ebook-toc-label {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-dim);
+    letter-spacing: 0.14em; margin-bottom: 10px;
+  }
+  .ebook-toc ol {
+    padding-left: 20px; margin: 0;
+  }
+  .ebook-toc li {
+    font-size: 13.5px; color: var(--ink-mid); line-height: 1.7;
+  }
+  .ebook-actions {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .btn-ebook {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 24px; font-size: 14px; font-weight: 600;
+    border-radius: 3px; cursor: pointer; text-decoration: none;
+    border: none; transition: background 0.15s, color 0.15s;
+    word-break: keep-all; min-width: 180px;
+  }
+  .btn-ebook.primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-ebook.primary:hover { background: #162d3d; }
+  .btn-ebook.secondary {
+    background: transparent; color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .btn-ebook.secondary:hover { background: var(--bg-alt); }
+  .ebook-note {
+    font-size: 12.5px; color: var(--ink-dim); line-height: 1.6; word-break: keep-all;
+  }
+
+  /* PDF 뷰어 오버레이 */
+  .pdf-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.72); align-items: center; justify-content: center;
+  }
+  .pdf-overlay.open { display: flex; }
+  .pdf-viewer-wrap {
+    background: #fff; border-radius: 6px; overflow: hidden;
+    width: min(92vw, 860px); height: 86vh;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .pdf-viewer-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; border-bottom: 1px solid var(--rule);
+    background: var(--bg); flex-shrink: 0;
+  }
+  .pdf-viewer-bar .title { font-family: var(--serif); font-size: 14px; color: var(--ink); }
+  .pdf-viewer-bar .actions { display: flex; gap: 10px; align-items: center; }
+  .pdf-dl-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    background: transparent; border: 1.5px solid var(--accent); border-radius: 3px;
+    padding: 5px 14px; cursor: pointer; text-decoration: none;
+  }
+  .pdf-dl-btn:hover { background: var(--bg-alt); }
+  .pdf-close-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--ink-mid); line-height: 1; padding: 2px 6px;
+  }
+  .pdf-close-btn:hover { color: var(--ink); }
+  .pdf-viewer-wrap iframe {
+    flex: 1; border: none; width: 100%;
+  }
+
   /* ================= 반응형 ================= */
 
   /* 태블릿 — 좌우 여백 축소, 일부 2단을 1단으로 */
@@ -457,6 +581,13 @@
     .contact-hours { margin-left: 0; margin-top: 4px; }
 
     .footer { flex-direction: column; gap: 6px; }
+
+    /* 전자책 미리보기 섹션 — 모바일 */
+    .ebook-inner { flex-direction: column; gap: 40px; }
+    .ebook-cover-wrap { min-height: 280px; }
+    .ebook-actions { flex-direction: column; }
+    .btn-ebook { min-width: 0; width: 100%; }
+    .pdf-viewer-wrap { height: 440px; }
   }
 </style>
 </head>
@@ -473,6 +604,7 @@
     <a href="#methodology">방법론</a>
     <a href="#tools">도구</a>
     <a href="#cases">작업 사례</a>
+    <a href="#ebook">전자책</a>
     <a href="#contact">문의</a>
   </div>
 </nav>
@@ -774,11 +906,66 @@
     </div>
   </section>
 
+  <!-- ================= 전자책 미리보기 ================= -->
+  <section class="pad-sec" id="ebook">
+    <div class="sec-label">
+      <span class="num">05</span>
+      <span class="bar"></span>
+      <span class="ko">전자책</span>
+      <span class="en">FREE PREVIEW</span>
+    </div>
+    <div class="ebook-inner">
+      <!-- 표지 썸네일 -->
+      <div class="ebook-cover-wrap">
+        <div class="ebook-cover">
+          <div class="ebook-cover-badge">WATCHERS · FREE PREVIEW</div>
+          <div class="ebook-cover-title">AI R&amp;D 성능지표 가이드</div>
+          <div class="ebook-cover-sub">과제 목적에 맞는 지표 선택,<br>평가자가 납득하는 근거 설계</div>
+          <div class="ebook-cover-author">여철기 · 와처스 주식회사</div>
+        </div>
+      </div>
+      <!-- 소개 & 버튼 -->
+      <div class="ebook-info">
+        <div class="ebook-tag">FREE PREVIEW · 9 PAGES</div>
+        <h2 class="ebook-title">AI R&amp;D 성능지표 가이드<br>— 무료 미리보기</h2>
+        <p class="ebook-desc">정부 R&amp;D 과제에서 AI 성능지표는 "목표를 달성했는가"를 판단하는 핵심 근거입니다. 이 미리보기판에는 지표 선택 기준, 평가자가 납득하는 근거 설계 방법, 그리고 실제 과제 적용 사례(발췌)가 담겨 있습니다.</p>
+        <div class="ebook-toc">
+          <div class="ebook-toc-label">PREVIEW CONTENTS</div>
+          <ol>
+            <li>들어가며 — 왜 성능지표가 과제를 가르는가</li>
+            <li>1장 · 성능지표의 구조 (발췌)</li>
+            <li>4장 · 지표 설계 사례 — 4-1절 (발췌)</li>
+            <li>전체판 안내 및 문의처</li>
+          </ol>
+        </div>
+        <div class="ebook-actions">
+          <button class="btn-ebook primary" id="ebookPreviewBtn">무료 미리보기 보기 →</button>
+          <a class="btn-ebook secondary" href="files/ai-rnd-guide-preview.pdf" download="AI_R&D_성능지표_가이드_미리보기.pdf">PDF 다운로드</a>
+        </div>
+        <p class="ebook-note">전체판 문의: 카카오 채널 또는 아래 이메일로 연락 주시면 안내드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF 뷰어 오버레이 -->
+  <div class="pdf-overlay" id="pdfOverlay">
+    <div class="pdf-viewer-wrap">
+      <div class="pdf-viewer-bar">
+        <span class="title">AI R&amp;D 성능지표 가이드 — 무료 미리보기</span>
+        <div class="actions">
+          <a class="pdf-dl-btn" href="files/ai-rnd-guide-preview.pdf" download="AI_R&D_성능지표_가이드_미리보기.pdf">↓ 다운로드</a>
+          <button class="pdf-close-btn" id="pdfCloseBtn" aria-label="닫기">×</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" src="" title="AI R&D 성능지표 가이드 미리보기"></iframe>
+    </div>
+  </div>
+
   <!-- ================= 문의 ================= -->
   <section class="contact" id="contact" style="border-bottom:none;">
     <div class="contact-kicker">
       <span class="line"></span>
-      <span>05 · CONTACT</span>
+      <span>06 · CONTACT</span>
     </div>
     <h2 class="contact-title">정부지원사업이나 R&D 과제를 준비 중이시라면,
 선정 가능성부터 함께 점검해 보겠습니다</h2>
@@ -802,6 +989,38 @@
   <span><a href="mailto:contact.yck330@gmail.com">contact.yck330@gmail.com</a></span>
   <span>© 2026</span>
 </footer>
+
+<script>
+  // 전자책 PDF 뷰어
+  (function () {
+    var overlay = document.getElementById("pdfOverlay");
+    var frame   = document.getElementById("pdfFrame");
+    var previewBtn = document.getElementById("ebookPreviewBtn");
+    var closeBtn   = document.getElementById("pdfCloseBtn");
+    if (!overlay || !frame || !previewBtn || !closeBtn) return;
+
+    function openPdf() {
+      if (!frame.src || frame.src === window.location.href) {
+        frame.src = "files/ai-rnd-guide-preview.pdf";
+      }
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closePdf() {
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    previewBtn.addEventListener("click", openPdf);
+    closeBtn.addEventListener("click", closePdf);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) closePdf();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closePdf();
+    });
+  })();
+</script>
 
 <script>
   (function () {
