@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여철기 | 와처스 주식회사 대표이사</title>
+<meta name="description" content="경영학 박사 · 경영지도사 | R&D 기획 · 경영컨설팅 · 투자 IR">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="여철기 | 와처스 주식회사 대표이사">
+<meta property="og:description" content="경영학 박사 · 경영지도사 | R&D 기획 · 경영컨설팅 · 투자 IR">
+<meta property="og:image" content="https://watchers-homepage.onrender.com/card/og.png">
+<meta property="og:url" content="https://watchers-homepage.onrender.com/card/">
+<meta name="theme-color" content="#26282e">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#26282e;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+  .card{width:100%;display:block;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hint{font-size:13px;color:#a9acb4;text-align:center;margin:12px 0 22px;line-height:1.5}
+  .btns{display:grid;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:12px;font-size:17px;font-weight:600;text-decoration:none;border:0;cursor:pointer;width:100%;font-family:inherit}
+  .primary{background:#c8aa6e;color:#1f2126}
+  .secondary{background:#3a3d45;color:#f5f5f5}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .foot{margin-top:26px;text-align:center;font-size:13px}
+  .foot a{color:#a9acb4}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="card" src="card.png" alt="와처스 주식회사 대표이사 여철기 전자명함">
+  <p class="hint">아이폰은 명함 이미지를 길게 눌러 ‘사진 앱에 저장’을 선택하시면 됩니다.</p>
+  <div class="btns">
+    <a class="btn primary" href="card.png" download="와처스_여철기_명함.png">명함 이미지 저장</a>
+    <a class="btn primary" href="yeo-cheolgi-watchers.vcf" download="여철기_와처스.vcf">연락처 저장</a>
+    <div class="row">
+      <a class="btn secondary" href="tel:010-5341-3508">전화</a>
+      <a class="btn secondary" href="https://pf.kakao.com/_xkIsNX/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+    </div>
+    <button class="btn secondary" id="share">명함 공유하기</button>
+  </div>
+  <p class="foot"><a href="https://watchers-homepage.onrender.com/">와처스 홈페이지</a></p>
+</div>
+<div id="toast"></div>
+<script>
+  var url='https://watchers-homepage.onrender.com/card/';
+  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1800)}
+  document.getElementById('share').addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:'여철기 | 와처스 주식회사 대표이사',url:url}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('명함 주소가 복사되었습니다')},function(){toast(url)});}
+    else{toast(url);}
+  });
+</script>
+</body>
+</html>
