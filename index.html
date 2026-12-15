@@ -508,10 +508,75 @@
     flex: 1; border: none; width: 100%;
   }
 
+  /* ---------- 문의 띠 (PC 왼쪽 고정) ---------- */
+  :root { --rail-w: 96px; }
+  body { padding-left: var(--rail-w); }
+  .rail {
+    position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail-w); z-index: 60;
+    background: var(--panel); border-right: 1px solid var(--rule);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 22px 8px 18px;
+  }
+  .rail-label { font-family: var(--mono); font-size: 10px; color: var(--highlight); letter-spacing: 0.18em; margin-bottom: 6px; }
+  .rail-btn {
+    width: 100%; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 13px 4px 12px; border-radius: 6px; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.35; text-align: center;
+    text-decoration: none; word-break: keep-all; transition: background 0.15s;
+  }
+  .rail-btn svg { width: 22px; height: 22px; }
+  .rail-btn.kakao { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .rail-btn.kakao:hover { background: var(--accent-soft); }
+  .rail-btn.mail { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); }
+  .rail-btn.mail:hover { background: var(--bg-alt); }
+  .rail-addr {
+    writing-mode: vertical-rl; margin-top: 10px;
+    font-family: var(--mono); font-size: 11px; color: var(--ink-mid); letter-spacing: 0.04em;
+  }
+  .rail-hours { margin-top: auto; font-size: 11px; color: var(--ink-dim); text-align: center; line-height: 1.5; }
+
+  /* ---------- 공고 모니터링 (화면 끼워넣기) ---------- */
+  .mon-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mon-tabs { display: flex; gap: 4px; }
+  /* 탭(폴더 모양) — 지원사업: 잉크블루 / IRIS: 브라운. 선택된 탭은 색을 채우고 아래 틀 테두리도 같은 색 */
+  .mon-tab {
+    --tab: var(--accent); --tab-pale: #dfe6ec;
+    font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--tab);
+    background: var(--tab-pale); border: 1px solid var(--tab); border-bottom: none;
+    padding: 12px 22px; cursor: pointer; border-radius: 6px 6px 0 0; opacity: 0.8;
+  }
+  .mon-tab.t-iris { --tab: #7a5a2b; --tab-pale: #efe3cf; }
+  .mon-tab span { font-family: var(--mono); font-size: 11px; margin-left: 6px; letter-spacing: 0.08em; font-weight: 400; opacity: 0.8; }
+  .mon-tab:hover { opacity: 1; }
+  .mon-tab.active { background: var(--tab); color: #fff; opacity: 1; }
+  .mon-open { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding-bottom: 10px; white-space: nowrap; }
+  .mon-open:hover { text-decoration: underline; }
+  .mon-frame-wrap { position: relative; height: 760px; background: var(--panel); border: 2px solid var(--accent); border-top-width: 4px; }
+  .mon-frame-wrap.iris { border-color: #7a5a2b; }
+  .mon-frame-wrap iframe { position: relative; width: 100%; height: 100%; border: none; display: block; }
+  .mon-loading {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; font-size: 14px; color: var(--ink-dim);
+  }
+  #monitor { scroll-margin-top: 68px; }
+  .mon-note { margin-top: 12px; font-size: 13px; color: var(--ink-dim); }
+
+
   /* ================= 반응형 ================= */
 
   /* 태블릿 — 좌우 여백 축소, 일부 2단을 1단으로 */
   @media (max-width: 980px) {
+    body { padding-left: 0; padding-bottom: 62px; }
+    .rail {
+      top: auto; right: 0; width: auto; height: 62px;
+      flex-direction: row; gap: 8px; padding: 8px 12px;
+      border-right: none; border-top: 1px solid var(--rule);
+    }
+    .rail-label, .rail-addr, .rail-hours { display: none; }
+    .rail-btn { flex: 1; flex-direction: row; justify-content: center; gap: 8px; padding: 0 8px; height: 100%; font-size: 13.5px; }
+    .rail-btn br { display: none; }
+    .rail-btn svg { width: 19px; height: 19px; }
+    .mon-frame-wrap { height: 680px; }
     :root { --pad-x: 40px; }
     .hero-grid { grid-template-columns: 1fr; gap: 48px; }
     .portrait { max-width: 360px; }
@@ -523,6 +588,13 @@
 
   /* 모바일 — 단일 컬럼, 폰트·여백 축소 */
   @media (max-width: 620px) {
+    .mon-tabs { width: 100%; }
+    .mon-tab { flex: 1; padding: 11px 4px; font-size: 14px; word-break: keep-all; white-space: nowrap; }
+    .mon-tab span { display: none; }
+    .mon-open { padding-bottom: 0; }
+    .mon-bar { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+    .mon-open { text-align: right; }
+    .mon-frame-wrap { height: 600px; }
     :root { --pad-x: 22px; }
     body { font-size: 14.5px; }
 
@@ -594,6 +666,21 @@
 <body>
 
 <!-- ================= 네비게이션 ================= -->
+<!-- ================= 문의 띠 (PC: 왼쪽 고정 / 태블릿·모바일: 하단 고정) ================= -->
+<aside class="rail" aria-label="문의">
+  <div class="rail-label">CONTACT</div>
+  <a class="rail-btn kakao" href="https://pf.kakao.com/_xkIsNX/chat" target="_blank" rel="noopener">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    <span>카카오 채널 <br>상담</span>
+  </a>
+  <button class="rail-btn mail" type="button" data-copy-email title="contact.yck330@gmail.com">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span data-copy-label>이메일 <br>주소 복사</span>
+  </button>
+  <div class="rail-addr">contact.yck330@gmail.com</div>
+  <div class="rail-hours">평일<br>09–18시</div>
+</aside>
+
 <nav class="nav">
   <div class="nav-brand">
     <div class="nav-logo serif">W</div>
@@ -601,11 +688,8 @@
   </div>
   <div class="nav-menu">
     <a href="#weekly">주목 공고</a>
-    <a href="#methodology">방법론</a>
-    <a href="#tools">도구</a>
-    <a href="#cases">작업 사례</a>
+    <a href="#monitor">공고 모니터링</a>
     <a href="#ebook">전자책</a>
-    <a href="#contact">문의</a>
   </div>
 </nav>
 
@@ -626,7 +710,7 @@
         <div class="hero-note">떨어지는 계획서에는 공통된 패턴이 있습니다
 그 패턴을 먼저 제거하는 방식으로 선정 가능성을 설계합니다</div>
         <div class="hero-cta-row">
-          <a class="btn-primary" href="#contact">상담 문의하기 →</a>
+          <a class="btn-primary" href="https://pf.kakao.com/_xkIsNX/chat" target="_blank" rel="noopener">상담 문의하기 →</a>
           <div class="hero-hours">평일 09:00 – 18:00 · 서면 접수 우선</div>
         </div>
       </div>
@@ -693,7 +777,7 @@
         <div class="stat">
           <div class="tag">STAT · 03</div>
           <div class="figure">
-            <span class="num sm serif">KEIT · KIAT · TIPA</span>
+            <span class="num sm serif">TIPA</span>
           </div>
           <div class="desc">평가위원 활동</div>
         </div>
@@ -701,215 +785,34 @@
     </div>
   </section>
 
-  <!-- ================= 방법론 ================= -->
-  <section class="pad-sec alt" id="methodology">
+  <!-- ================= 공고 모니터링 (화면 끼워넣기) ================= -->
+  <section class="pad-sec alt" id="monitor">
     <div class="sec-label">
       <span class="num">02</span>
       <span class="bar"></span>
-      <span class="ko">방법론</span>
-      <span class="en">/ METHODOLOGY</span>
+      <span class="ko">공고 모니터링</span>
+      <span class="en">/ LIVE MONITORING</span>
     </div>
     <div class="inner">
-      <div class="brand-block">
-        <div>
-          <div class="brand-kicker">OUR METHOD</div>
-          <h2 class="brand-name serif">선정공학</h2>
-          <div class="brand-en">SELECTION ENGINEERING</div>
+      <div class="mon-bar">
+        <div class="mon-tabs" role="tablist">
+          <button class="mon-tab t-support active" type="button" role="tab" aria-selected="true" data-src="https://support-api-proxy.onrender.com/">지원사업 모니터링 <span>비R&amp;D</span></button>
+          <button class="mon-tab t-iris" type="button" role="tab" aria-selected="false" data-src="https://support-api-proxy.onrender.com/iris">IRIS 모니터링 <span>R&amp;D</span></button>
         </div>
-        <div class="brand-def">
-          <div class="label">DEFINITION</div>
-          <div class="text">선정 가능성을 운에 맡기지 않고
-구조적으로 설계하는 방법론</div>
-        </div>
+        <a class="mon-open" id="monOpen" href="https://support-api-proxy.onrender.com/" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
       </div>
-      <div class="subtools-head">
-        <span>↳ 하위 도구 · SUB-TOOLS</span>
-        <span class="grow"></span>
+      <div class="mon-frame-wrap" id="monWrap">
+        <div class="mon-loading" id="monLoading">공고 목록을 불러오는 중입니다. 처음 열 때는 시간이 걸릴 수 있습니다.</div>
+        <iframe id="monFrame" title="지원사업 모니터링" loading="lazy"></iframe>
       </div>
-      <div class="grid-2">
-        <div class="subtool">
-          <div class="code">01</div>
-          <div>
-            <div class="name">7R</div>
-            <div class="desc">탈락 지점을 사전에 제거하는 설계</div>
-          </div>
-        </div>
-        <div class="subtool">
-          <div class="code">02</div>
-          <div>
-            <div class="name">발표평가 전략</div>
-            <div class="desc">발표는 Q&A를 위한 설계</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 만든 도구 ================= -->
-  <section class="pad-sec" id="tools">
-    <div class="sec-label">
-      <span class="num">03</span>
-      <span class="bar"></span>
-      <span class="ko">만든 도구</span>
-      <span class="en">/ BUILT TOOLS</span>
-    </div>
-    <div class="inner">
-      <p class="tools-intro">전부 배포되어 지금 바로 사용 가능합니다. 각 카드에서 직접 들어가실 수 있습니다.</p>
-
-      <div class="tool-group">
-        <div class="tool-group-head">
-          <span class="dot fill"></span>
-          <span class="gtitle big serif">진단 · 생성</span>
-          <span class="gnote">— 계획서를 직접 진단하고 만드는 도구</span>
-          <span class="grow accent"></span>
-        </div>
-        <div class="card-grid">
-          <a class="tool-card build" href="https://risk-audit-2ahp.onrender.com/" target="_blank" rel="noopener">
-            <div class="tool-top">
-              <span class="tool-ico"><svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg></span>
-              <span class="badge">사용 가능</span>
-            </div>
-            <div class="name">Risk Audit</div>
-            <div class="desc">사업계획서 탈락 위험 진단</div>
-            <span class="go filled">진단 시작 <svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span>
-          </a>
-          <a class="tool-card build" href="https://www.ai-gen.co.kr/" target="_blank" rel="noopener">
-            <div class="tool-top">
-              <span class="tool-ico"><svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 13v-8a2 2 0 0 1 2 -2h7l5 5v3"/><path d="M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39z"/></svg></span>
-              <span class="badge">사용 가능</span>
-            </div>
-            <div class="name">AI-GEN</div>
-            <div class="desc">사업계획서 초안 생성</div>
-            <span class="go filled">초안 생성 <svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span>
-          </a>
-          <a class="tool-card build" href="https://support-api-proxy.onrender.com/light-eval-v15" target="_blank" rel="noopener">
-            <div class="tool-top">
-              <span class="tool-ico"><svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.984 12.535a9 9 0 1 0 -8.45 8.45"/><path d="M12 7v5l2 2"/><path d="M19 16l-2 3h4l-2 3"/></svg></span>
-              <span class="badge">사용 가능</span>
-            </div>
-            <div class="name">light eval</div>
-            <div class="desc">계획서 업로드 → 1분 내 탈락 원인 중심 평가의견</div>
-            <span class="go filled">평가 받기 <svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-
-      <div class="tool-group">
-        <div class="tool-group-head">
-          <span class="dot ring"></span>
-          <span class="gtitle mid serif">모니터링</span>
-          <span class="gnote">— 공고를 자동으로 추적하는 도구</span>
-          <span class="grow rule"></span>
-        </div>
-        <div class="monitor-list">
-          <a class="monitor-row" href="https://support-api-proxy.onrender.com/" target="_blank" rel="noopener">
-            <span class="tool-ico sm"><svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12c0 -5.523 -4.477 -10 -10 -10"/><path d="M18 12a6 6 0 1 0 -6 6"/><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M12 12l8 -4.5"/></svg></span>
-            <span class="monitor-text">
-              <span class="name">지원사업 모니터링</span>
-              <span class="desc">비R&D 지원사업 추적</span>
-            </span>
-            <span class="go ghost">바로 가기 <svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></span>
-          </a>
-          <a class="monitor-row" href="https://support-api-proxy.onrender.com/iris" target="_blank" rel="noopener">
-            <span class="tool-ico sm"><svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3"/><path d="M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144"/><path d="M20 11.5v-5.5"/><path d="M4 12v6c0 1.657 3.582 3 8 3"/><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M20.2 20.2l1.8 1.8"/></svg></span>
-            <span class="monitor-text">
-              <span class="name">IRIS 모니터링</span>
-              <span class="desc">R&D 공고 추적</span>
-            </span>
-            <span class="go ghost">바로 가기 <svg class="ti" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 작업 사례 ================= -->
-  <section class="pad-sec alt" id="cases">
-    <div class="sec-label">
-      <span class="num">04</span>
-      <span class="bar"></span>
-      <span class="ko">작업 사례</span>
-      <span class="en">/ SELECTED WORK</span>
-    </div>
-    <div class="inner">
-      <div class="grid-2">
-        <div class="case-card">
-          <div class="case-head">
-            <span class="idx">01</span>
-            <span class="tag">디지털치료기기 컨소시엄</span>
-          </div>
-          <div class="case-body">
-            <div class="case-stage before">
-              <div class="stage-label">BEFORE</div>
-              <div class="stage-text">기술 설명 중심 구조</div>
-            </div>
-            <div class="case-arrow serif">→</div>
-            <div class="case-stage after">
-              <div class="stage-label">AFTER</div>
-              <div class="stage-text">임상적 효용 중심 평가 언어</div>
-            </div>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-head">
-            <span class="idx">02</span>
-            <span class="tag">초기 단계 바이오 플랫폼 기업</span>
-          </div>
-          <div class="case-body">
-            <div class="case-stage before">
-              <div class="stage-label">BEFORE</div>
-              <div class="stage-text">기술 나열형 자료</div>
-            </div>
-            <div class="case-arrow serif">→</div>
-            <div class="case-stage after">
-              <div class="stage-label">AFTER</div>
-              <div class="stage-text">왜 지금 필요한가 중심 사업화 전략</div>
-            </div>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-head">
-            <span class="idx">03</span>
-            <span class="tag">의료기기 개발 기업</span>
-          </div>
-          <div class="case-body">
-            <div class="case-stage before">
-              <div class="stage-label">BEFORE</div>
-              <div class="stage-text">분절된 개발 단계 서술</div>
-            </div>
-            <div class="case-arrow serif">→</div>
-            <div class="case-stage after">
-              <div class="stage-label">AFTER</div>
-              <div class="stage-text">인허가까지 일관된 로드맵</div>
-            </div>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-head">
-            <span class="idx">04</span>
-            <span class="tag">공공 R&D 과제 다수</span>
-          </div>
-          <div class="case-body">
-            <div class="case-stage before">
-              <div class="stage-label">BEFORE</div>
-              <div class="stage-text">서면평가 통과</div>
-            </div>
-            <div class="case-arrow serif">→</div>
-            <div class="case-stage after">
-              <div class="stage-label">AFTER</div>
-              <div class="stage-text">예상 질의 대응까지 설계한 발표 패키지</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="case-note">세부 사례는 상담 과정에서 공개 가능한 범위 내에 한해 설명드립니다.</div>
+      <p class="mon-note">화면이 보이지 않으면 오른쪽 위 "새 탭에서 열기"를 눌러 주십시오.</p>
     </div>
   </section>
 
   <!-- ================= 전자책 미리보기 ================= -->
-  <section class="pad-sec" id="ebook">
+  <section class="pad-sec alt" id="ebook" style="border-bottom:none;">
     <div class="sec-label">
-      <span class="num">05</span>
+      <span class="num">03</span>
       <span class="bar"></span>
       <span class="ko">전자책</span>
       <span class="en">FREE PREVIEW</span>
@@ -942,7 +845,7 @@
           <button class="btn-ebook primary" id="ebookPreviewBtn">무료 미리보기 보기 →</button>
           <a class="btn-ebook secondary" href="files/ai-rnd-guide-preview.pdf" download="AI_R&D_성능지표_가이드_미리보기.pdf">PDF 다운로드</a>
         </div>
-        <p class="ebook-note">전체판 문의: 카카오 채널 또는 아래 이메일로 연락 주시면 안내드립니다.</p>
+        <p class="ebook-note">전체판 문의: 카카오 채널 또는 이메일(contact.yck330@gmail.com)로 연락 주시면 안내드립니다.</p>
       </div>
     </div>
   </section>
@@ -960,26 +863,6 @@
       <iframe id="pdfFrame" src="" title="AI R&D 성능지표 가이드 미리보기"></iframe>
     </div>
   </div>
-
-  <!-- ================= 문의 ================= -->
-  <section class="contact" id="contact" style="border-bottom:none;">
-    <div class="contact-kicker">
-      <span class="line"></span>
-      <span>06 · CONTACT</span>
-    </div>
-    <h2 class="contact-title">정부지원사업이나 R&D 과제를 준비 중이시라면,
-선정 가능성부터 함께 점검해 보겠습니다</h2>
-    <div class="contact-actions">
-      <a class="btn-contact secondary" href="https://pf.kakao.com/_xkIsNX/chat" target="_blank" rel="noopener">카카오 채널 상담 →</a>
-      <button class="btn-contact primary" type="button" id="emailCopyBtn">이메일 주소 복사</button>
-      <div class="contact-hours">평일 09:00 – 18:00 KST · 서면 접수 우선</div>
-    </div>
-    <div class="contact-email">
-      <span class="contact-email-label">이메일</span>
-      <span class="contact-email-addr" id="emailAddr">contact.yck330@gmail.com</span>
-      <span class="contact-email-msg" id="emailCopyMsg">복사되었습니다</span>
-    </div>
-  </section>
 
 </div>
 
@@ -1019,46 +902,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closePdf();
     });
-  })();
-</script>
-
-<script>
-  (function () {
-    var EMAIL = "contact.yck330@gmail.com";
-    var btn  = document.getElementById("emailCopyBtn");
-    var addr = document.getElementById("emailAddr");
-    var msg  = document.getElementById("emailCopyMsg");
-    var timer;
-
-    function showMsg() {
-      msg.classList.add("show");
-      clearTimeout(timer);
-      timer = setTimeout(function () { msg.classList.remove("show"); }, 2000);
-    }
-
-    function copyEmail() {
-      // 최신 브라우저
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(showMsg).catch(fallback);
-      } else {
-        fallback();
-      }
-    }
-
-    // 클립보드 API가 막힌 환경(구형 브라우저 등) 대비
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = EMAIL;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showMsg(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    btn.addEventListener("click", copyEmail);
-    addr.addEventListener("click", copyEmail);
   })();
 </script>
 
@@ -1108,6 +951,70 @@
         if (box) grid.appendChild(box);
       });
     }
+  })();
+</script>
+
+<script>
+  // 문의 띠 — 이메일 주소 복사
+  (function () {
+    var EMAIL = "contact.yck330@gmail.com";
+    document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+      var label = btn.querySelector("[data-copy-label]");
+      var original = label ? label.innerHTML : "";
+      var timer;
+      function done() {
+        if (!label) return;
+        label.textContent = "복사되었습니다";
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.innerHTML = original; }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = EMAIL; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);
+        } else { fallback(); }
+      });
+    });
+  })();
+</script>
+
+<script>
+  // 공고 모니터링 — 섹션이 화면에 가까워지면 불러오고, 탭으로 전환
+  (function () {
+    var frame = document.getElementById("monFrame");
+    var open  = document.getElementById("monOpen");
+    var tabs  = document.querySelectorAll(".mon-tab");
+    var sec   = document.getElementById("monitor");
+    if (!frame || !tabs.length || !sec) return;
+    var current = tabs[0].getAttribute("data-src");
+    var started = false;
+
+    function load() { started = true; frame.src = current; }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        current = tab.getAttribute("data-src");
+        document.getElementById("monWrap").classList.toggle("iris", tab.classList.contains("t-iris"));
+        open.href = current;
+        frame.title = tab.firstChild.textContent.trim();
+        load();
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !started) { load(); io.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(sec);
+    } else { load(); }
   })();
 </script>
 
