@@ -470,6 +470,12 @@
     border: 1.5px solid var(--accent);
   }
   .btn-ebook.secondary:hover { background: var(--bg-alt); }
+  /* 전체판 구매(리틀리) */
+  .btn-ebook.buy { background: #7a5a2b; color: #fff; border: 1.5px solid #7a5a2b; }
+  .btn-ebook.buy:hover { background: #5f4520; border-color: #5f4520; }
+  .pdf-dl-btn.buy { background: #7a5a2b; color: #fff; border-color: #7a5a2b; }
+  .pdf-dl-btn.buy:hover { background: #5f4520; }
+  .pdf-dl-btn { white-space: nowrap; }
   .ebook-note {
     font-size: 12.5px; color: var(--ink-dim); line-height: 1.6; word-break: keep-all;
   }
@@ -658,6 +664,10 @@
     .ebook-inner { flex-direction: column; gap: 40px; }
     .ebook-cover-wrap { min-height: 280px; }
     .ebook-actions { flex-direction: column; }
+    .pdf-viewer-bar { padding: 8px 10px; gap: 8px; }
+    .pdf-viewer-bar .title { font-size: 12px; line-height: 1.35; }
+    .pdf-viewer-bar .actions { gap: 6px; flex-shrink: 0; }
+    .pdf-dl-btn { font-size: 12px; padding: 5px 9px; }
     .btn-ebook { min-width: 0; width: 100%; }
     .pdf-viewer-wrap { height: 440px; }
   }
@@ -687,7 +697,6 @@
     <div class="nav-name">와처스 <span>WATCHERS</span></div>
   </div>
   <div class="nav-menu">
-    <a href="#weekly">주목 공고</a>
     <a href="#monitor">공고 모니터링</a>
     <a href="#ebook">전자책</a>
   </div>
@@ -722,22 +731,6 @@
           <span>여철기 대표이사 · CEO</span>
           <span>경영학 박사(기술경영) / 경영지도사(재무관리)</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 이번 주 주목 지원사업 ================= -->
-  <section class="pad-sec alt" id="weekly">
-    <div class="sec-label">
-      <span class="num">WATCHERS CURATED</span>
-      <span class="bar"></span>
-      <span class="ko">이번 주 주목 지원사업</span>
-      <span class="en">/ WEEKLY PICKS</span>
-    </div>
-    <div class="inner">
-      <p class="weekly-intro">매주 쏟아지는 정부지원사업 공고 중, 일반기업이 실제로 도전할 만한 공고만 골라 핵심을 정리합니다. 공고 해석에 드는 시간을 줄이고, 놓치기 쉬운 마감일과 신청 자격을 한눈에 확인하세요.</p>
-      <div class="weekly-grid" id="weeklyGrid">
-        <div class="weekly-empty" id="weeklyEmpty">이번 주 큐레이션을 준비 중입니다.</div>
       </div>
     </div>
   </section>
@@ -810,7 +803,7 @@
   </section>
 
   <!-- ================= 전자책 미리보기 ================= -->
-  <section class="pad-sec alt" id="ebook" style="border-bottom:none;">
+  <section class="pad-sec" id="ebook" style="border-bottom:none;">
     <div class="sec-label">
       <span class="num">03</span>
       <span class="bar"></span>
@@ -844,8 +837,9 @@
         <div class="ebook-actions">
           <button class="btn-ebook primary" id="ebookPreviewBtn">무료 미리보기 보기 →</button>
           <a class="btn-ebook secondary" href="files/ai-rnd-guide-preview.pdf" download="AI_R&D_성능지표_가이드_미리보기.pdf">PDF 다운로드</a>
+          <a class="btn-ebook buy" href="https://litt.ly/okmister365__official" target="_blank" rel="noopener">전체판 구매하기 ↗</a>
         </div>
-        <p class="ebook-note">전체판 문의: 카카오 채널 또는 이메일(contact.yck330@gmail.com)로 연락 주시면 안내드립니다.</p>
+        <p class="ebook-note">전체판은 리틀리 판매 페이지에서 구매할 수 있습니다. 문의는 카카오 채널 또는 이메일(contact.yck330@gmail.com)로 연락 주시면 안내드립니다.</p>
       </div>
     </div>
   </section>
@@ -857,6 +851,7 @@
         <span class="title">AI R&amp;D 성능지표 가이드 — 무료 미리보기</span>
         <div class="actions">
           <a class="pdf-dl-btn" href="files/ai-rnd-guide-preview.pdf" download="AI_R&D_성능지표_가이드_미리보기.pdf">↓ 다운로드</a>
+          <a class="pdf-dl-btn buy" href="https://litt.ly/okmister365__official" target="_blank" rel="noopener">전체판 구매 ↗</a>
           <button class="pdf-close-btn" id="pdfCloseBtn" aria-label="닫기">×</button>
         </div>
       </div>
@@ -902,55 +897,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closePdf();
     });
-  })();
-</script>
-
-<script>
-  // 이번 주 주목 지원사업 — images/posters/poster1~3.png 중 존재하는 것만 표시
-  (function () {
-    var grid  = document.getElementById("weeklyGrid");
-    var empty = document.getElementById("weeklyEmpty");
-    if (!grid) return;
-
-    var files = ["poster1.png", "poster2.png", "poster3.png"];
-    var loaded = 0;
-    var pending = files.length;
-
-    files.forEach(function (name, idx) {
-      var probe = new Image();
-      probe.onload = function () {
-        // 순서 유지를 위해 슬롯을 미리 만들어 두고 채운다
-        place(idx, name);
-        done();
-      };
-      probe.onerror = function () { done(); };
-      probe.src = "images/posters/" + name;
-    });
-
-    // 슬롯 배열 (순서 보존)
-    var slots = [null, null, null];
-
-    function place(idx, name) {
-      var box = document.createElement("div");
-      box.className = "weekly-poster";
-      var img = document.createElement("img");
-      img.src = "images/posters/" + name;
-      img.alt = "이번 주 주목 지원사업 포스터 " + (idx + 1);
-      box.appendChild(img);
-      slots[idx] = box;
-      loaded++;
-    }
-
-    function done() {
-      pending--;
-      if (pending > 0) return;
-      // 모든 확인이 끝나면 한 번에 렌더링
-      if (loaded === 0) return; // 없으면 "준비 중" 문구 유지
-      if (empty) empty.remove();
-      slots.forEach(function (box) {
-        if (box) grid.appendChild(box);
-      });
-    }
   })();
 </script>
 
